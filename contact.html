@@ -1,157 +1,489 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- 文字コードをUTF-8に設定 -->
   <meta charset="UTF-8">
-  <title>お問い合わせ</title>
+  
+  <!-- ページタイトル -->
+  <title>お問い合わせ - カプセルトイの街</title>
+  
+  <!-- レスポンシブデザイン対応のビューポート設定 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Google Analytics トラッキングコード -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHWLWR6JXS"></script>
+  <script>
+    // Google Analyticsの初期化
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HHWLWR6JXS');
+  </script>
+  
   <style>
+    /* ========================================
+       スタイル定義
+       ======================================== */
+    
+    /* ページ全体の基本スタイル */
     body {
-      font-family: sans-serif;
-      background: #f5f5f5;
-      padding: 1em;
-      margin: 0;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; /* 日本語フォント */
+      background: #f5f5f5; /* 背景色（薄いグレー） */
+      padding: 1em;        /* 内側の余白 */
+      margin: 0;           /* 外側の余白をゼロに */
     }
 
+    /* メインタイトル */
     h1 {
-      text-align: center;
-      font-size: 1.5em;
-      margin-bottom: 1em;
+      text-align: center;  /* テキストを中央揃え */
+      font-size: 1.8em;    /* フォントサイズ */
+      margin-bottom: 1em;  /* 下の余白 */
+      color: #333;         /* 文字色（濃いグレー） */
     }
 
-    form, .confirmation, .result {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      max-width: 500px;
-      margin: 0 auto;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    /* サブタイトル */
+    h2 {
+      font-size: 1.3em;    /* フォントサイズ */
+      margin-bottom: 15px; /* 下の余白 */
+      color: #333;         /* 文字色（濃いグレー） */
     }
 
+    /* フォーム、注意事項、確認画面、完了画面の共通スタイル */
+    form, .terms-section, .confirmation, .result {
+      background: white;   /* 背景色（白） */
+      padding: 25px;       /* 内側の余白 */
+      border-radius: 8px;  /* 角を丸く */
+      max-width: 600px;    /* 最大幅 */
+      margin: 0 auto;      /* 中央揃え */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* 影をつける */
+    }
+
+    /* ラベル */
     label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
+      display: block;      /* ブロック要素として表示 */
+      margin-bottom: 5px;  /* 下の余白 */
+      font-weight: bold;   /* 太字 */
+      color: #555;         /* 文字色（グレー） */
     }
 
+    /* 入力フィールドとテキストエリア */
     input, textarea {
-      width: 95%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 1em;
+      width: 95%;          /* 幅 */
+      padding: 10px;       /* 内側の余白 */
+      margin-bottom: 15px; /* 下の余白 */
+      border: 1px solid #ccc; /* ボーダー */
+      border-radius: 5px;  /* 角を丸く */
+      font-size: 1em;      /* フォントサイズ */
     }
 
+    /* テキストエリアのリサイズ設定 */
+    textarea {
+      resize: vertical;    /* 縦方向のみリサイズ可能 */
+    }
+
+    /* 注意事項表示ボックス */
+    .terms-box {
+      height: 200px;       /* 高さ */
+      overflow-y: auto;    /* 縦スクロールを有効化 */
+      border: 1px solid #ccc; /* ボーダー */
+      padding: 15px;       /* 内側の余白 */
+      margin-bottom: 15px; /* 下の余白 */
+      background: #fafafa; /* 背景色（薄いグレー） */
+      border-radius: 5px;  /* 角を丸く */
+      line-height: 1.6;    /* 行の高さ */
+    }
+
+    /* 注意事項ボックス内の見出し */
+    .terms-box h3 {
+      font-size: 1.1em;    /* フォントサイズ */
+      margin-top: 15px;    /* 上の余白 */
+      margin-bottom: 10px; /* 下の余白 */
+      color: #333;         /* 文字色（濃いグレー） */
+    }
+
+    /* 注意事項ボックス内の段落 */
+    .terms-box p {
+      margin-bottom: 10px; /* 下の余白 */
+      color: #555;         /* 文字色（グレー） */
+    }
+
+    /* チェックボックスラベル */
+    .checkbox-label {
+      display: flex;       /* フレックスボックスレイアウト */
+      align-items: center; /* 垂直方向中央揃え */
+      margin-bottom: 20px; /* 下の余白 */
+      font-weight: normal; /* 通常の太さ */
+    }
+
+    /* チェックボックスラベル内のチェックボックス */
+    .checkbox-label input[type="checkbox"] {
+      width: auto;         /* 幅を自動調整 */
+      margin-right: 8px;   /* 右の余白 */
+      margin-bottom: 0;    /* 下の余白をゼロに */
+    }
+
+    /* ボタンの基本スタイル */
     button {
-      background: #3498db;
-      color: white;
-      padding: 10px;
-      border: none;
-      border-radius: 5px;
-      font-size: 1em;
-      cursor: pointer;
-      margin-right: 10px;
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 24px;  /* 内側の余白 */
+      border: none;        /* ボーダーなし */
+      border-radius: 5px;  /* 角を丸く */
+      font-size: 1em;      /* フォントサイズ */
+      cursor: pointer;     /* カーソルをポインターに */
+      margin-right: 10px;  /* 右の余白 */
     }
 
+    /* ボタンにマウスを乗せた時 */
     button:hover {
-      background: #2980b9;
+      background: #2980b9; /* 背景色を少し暗く */
     }
 
+    /* 無効化されたボタン */
+    button:disabled {
+      background: #bdc3c7; /* 背景色（グレー） */
+      cursor: not-allowed; /* カーソルを禁止マークに */
+    }
+
+    /* セカンダリボタン（戻るボタン用） */
+    button.secondary {
+      background: #95a5a6; /* 背景色（グレー） */
+    }
+
+    /* セカンダリボタンにマウスを乗せた時 */
+    button.secondary:hover {
+      background: #7f8c8d; /* 背景色を少し暗く */
+    }
+
+    /* 非表示クラス */
     .hidden {
-      display: none;
+      display: none;       /* 要素を非表示 */
     }
 
+    /* 中央揃えクラス */
     .center {
-      text-align: center;
+      text-align: center;  /* テキストを中央揃え */
+    }
+
+    /* 確認画面のデータ表示エリア */
+    .confirmation-data {
+      background: #f8f9fa; /* 背景色（薄いグレー） */
+      padding: 15px;       /* 内側の余白 */
+      border-radius: 5px;  /* 角を丸く */
+      margin-bottom: 20px; /* 下の余白 */
+    }
+
+    /* 確認画面の段落 */
+    .confirmation-data p {
+      margin: 10px 0;      /* 上下の余白 */
+      color: #555;         /* 文字色（グレー） */
+    }
+
+    /* 確認画面の強調テキスト */
+    .confirmation-data strong {
+      color: #333;         /* 文字色（濃いグレー） */
+    }
+
+    /* トップへ戻るボタン（固定位置） */
+    #backBtn {
+      position: fixed;     /* 固定位置 */
+      bottom: 20px;        /* 下から20px */
+      left: 20px;          /* 左から20px */
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 16px;  /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px;     /* フォントサイズ */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001;       /* 他の要素より前面に表示 */
+    }
+
+    /* トップへ戻るボタンにマウスを乗せた時 */
+    #backBtn:hover {
+      background: #2980b9; /* 背景色を少し暗く */
+    }
+
+    /* ========================================
+       スマートフォン用スタイル（画面幅768px以下）
+       ======================================== */
+    @media (max-width: 768px) {
+      /* スマートフォン用のタイトルサイズ */
+      h1 {
+        font-size: 1.5em;  /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用のサブタイトルサイズ */
+      h2 {
+        font-size: 1.2em;  /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用のフォーム等の余白 */
+      form, .terms-section, .confirmation, .result {
+        padding: 20px;     /* 内側の余白を小さく */
+      }
+
+      /* スマートフォン用のボタン */
+      button {
+        padding: 10px 20px; /* 内側の余白を小さく */
+        font-size: 0.95em; /* フォントサイズを小さく */
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- メインタイトル -->
   <h1>お問い合わせ</h1>
 
+  <!-- ========================================
+       ステップ1: フォーム入力
+       ======================================== -->
   <form id="contactForm">
-    <label for="name">お名前</label>
+    <!-- お名前入力フィールド -->
+    <label for="name">お名前 <span style="color: red;">*</span></label>
     <input type="text" id="name" name="名前" required>
 
-    <label for="email">メールアドレス</label>
+    <!-- メールアドレス入力フィールド -->
+    <label for="email">メールアドレス <span style="color: red;">*</span></label>
     <input type="email" id="email" name="メールアドレス" required>
 
-    <label for="message">お問い合わせ内容</label>
-    <textarea id="message" name="お問い合わせ内容" rows="5" required></textarea>
+    <!-- お問い合わせ内容入力フィールド -->
+    <label for="message">お問い合わせ内容 <span style="color: red;">*</span></label>
+    <textarea id="message" name="お問い合わせ内容" rows="6" required></textarea>
 
+    <!-- 次へボタン -->
     <div class="center">
-      <button type="submit">送信</button>
+      <button type="submit">次へ</button>
     </div>
   </form>
-  <div id="terms" class="confirmation hidden">
-  <h2>利用規約</h2>
-  <div style="height:150px; overflow:auto; border:1px solid #ccc; padding:10px; margin-bottom:10px;">
-    <p>ここに利用規約の本文を入れます。長文でもスクロールできます。</p>
-    <p>・・・</p>
-  </div>
-  <label>
-    <input type="checkbox" id="agreeCheck"> 利用規約に同意します
-  </label>
-  <div class="center">
-    <button id="termsNext" disabled>次へ</button>
-  </div>
-</div>
 
-
-  <div id="confirmation" class="confirmation hidden">
-    <p>この内容で送信しますか？</p>
+  <!-- ========================================
+       ステップ2: 注意事項と同意
+       ======================================== -->
+  <div id="termsSection" class="terms-section hidden">
+    <h2>注意事項</h2>
+    
+    <!-- 注意事項表示ボックス（スクロール可能） -->
+    <div class="terms-box">
+      <h3>個人情報の取り扱いについて</h3>
+      <p>お客様からご提供いただいた個人情報は、お問い合わせへの対応、サービスの提供、および当サイトの運営に必要な範囲でのみ使用いたします。</p>
+      
+      <h3>お問い合わせ対応について</h3>
+      <p>お問い合わせ内容によっては、回答までにお時間をいただく場合がございます。また、内容によってはご回答できない場合もございますので、予めご了承ください。</p>
+      
+      <h3>禁止事項</h3>
+      <p>以下の内容を含むお問い合わせはご遠慮ください：</p>
+      <ul>
+        <li>誹謗中傷、脅迫、その他不適切な内容</li>
+        <li>商業目的の宣伝や勧誘</li>
+        <li>虚偽の情報</li>
+        <li>第三者の権利を侵害する内容</li>
+      </ul>
+      
+      <h3>免責事項</h3>
+      <p>当サイトは、お問い合わせ内容に基づく対応について、その正確性、完全性、有用性等について一切の保証をいたしません。</p>
+      
+      <h3>その他</h3>
+      <p>本注意事項は予告なく変更される場合がございます。お問い合わせの際は、最新の注意事項をご確認ください。</p>
+    </div>
+    
+    <!-- 同意チェックボックス -->
+    <label class="checkbox-label">
+      <input type="checkbox" id="agreeCheck">
+      <span>上記の注意事項を確認し、同意します</span>
+    </label>
+    
+    <!-- 戻る・次へボタン -->
     <div class="center">
-      <button id="confirmYes">はい</button>
-      <button id="confirmNo">いいえ</button>
+      <button id="termsBack" class="secondary">戻る</button>
+      <button id="termsNext" disabled>次へ</button>
     </div>
   </div>
 
-  <div id="result" class="result hidden center">
-    <p>送信しました。</p>
-    <button onclick="location.href='index.html'">ホーム画面に戻りますか</button>
+  <!-- ========================================
+       ステップ3: 確認画面
+       ======================================== -->
+  <div id="confirmation" class="confirmation hidden">
+    <h2>入力内容の確認</h2>
+    
+    <!-- 入力内容表示エリア -->
+    <div class="confirmation-data">
+      <p><strong>お名前:</strong> <span id="confirmName"></span></p>
+      <p><strong>メールアドレス:</strong> <span id="confirmEmail"></span></p>
+      <p><strong>お問い合わせ内容:</strong></p>
+      <p style="white-space: pre-wrap;" id="confirmMessage"></p>
+    </div>
+    
+    <!-- 確認メッセージ -->
+    <p style="text-align: center; margin-bottom: 20px;">この内容で送信しますか？</p>
+    
+    <!-- 戻る・送信ボタン -->
+    <div class="center">
+      <button id="confirmNo" class="secondary">戻る</button>
+      <button id="confirmYes">送信</button>
+    </div>
   </div>
 
+  <!-- ========================================
+       ステップ4: 完了画面
+       ======================================== -->
+  <div id="result" class="result hidden center">
+    <h2>送信完了</h2>
+    <p style="margin: 20px 0;">お問い合わせありがとうございました。</p>
+    <p style="margin-bottom: 30px;">内容を確認の上、担当者よりご連絡させていただきます。</p>
+    
+    <!-- トップページに戻るボタン -->
+    <button onclick="location.href='m.html'">トップページに戻る</button>
+  </div>
+
+  <!-- トップへ戻るボタン（固定位置） -->
+  <a href="m.html" id="backBtn">トップへ</a>
+
   <script>
-    const form = document.getElementById('contactForm');
-    const confirmation = document.getElementById('confirmation');
-    const result = document.getElementById('result');
-    const confirmYes = document.getElementById('confirmYes');
-    const confirmNo = document.getElementById('confirmNo');
-    const terms = document.getElementById('terms');
-const agreeCheck = document.getElementById('agreeCheck');
-const termsNext = document.getElementById('termsNext');
+    /**
+     * ========================================
+     * DOM要素の取得
+     * ========================================
+     */
+    
+    // 各ステップの要素を取得
+    const form = document.getElementById('contactForm');           // フォーム要素
+    const termsSection = document.getElementById('termsSection');  // 注意事項セクション
+    const confirmation = document.getElementById('confirmation');  // 確認画面
+    const result = document.getElementById('result');              // 完了画面
+    
+    // 注意事項セクションの要素を取得
+    const agreeCheck = document.getElementById('agreeCheck');      // 同意チェックボックス
+    const termsNext = document.getElementById('termsNext');        // 次へボタン
+    const termsBack = document.getElementById('termsBack');        // 戻るボタン
+    
+    // 確認画面の要素を取得
+    const confirmYes = document.getElementById('confirmYes');      // 送信ボタン
+    const confirmNo = document.getElementById('confirmNo');        // 戻るボタン
 
-form.addEventListener('submit', function(event) {
-  event.preventDefault();
-  form.classList.add('hidden');
-  terms.classList.remove('hidden'); // まず規約表示
-});
+    /**
+     * ========================================
+     * グローバル変数
+     * ========================================
+     */
+    
+    // フォームデータを一時保存するオブジェクト
+    let formData = {};
 
-agreeCheck.addEventListener('change', function() {
-  termsNext.disabled = !agreeCheck.checked; // チェックしないと進めない
-});
-
-termsNext.addEventListener('click', function() {
-  terms.classList.add('hidden');
-  confirmation.classList.remove('hidden'); // 規約→確認画面へ
-});
-
-
+    /**
+     * ========================================
+     * ステップ1: フォーム送信処理
+     * ========================================
+     */
+    
+    /**
+     * フォーム送信時の処理
+     * デフォルトの送信動作を防ぎ、注意事項画面へ遷移
+     */
     form.addEventListener('submit', function(event) {
-      event.preventDefault(); // フォームの通常送信を止める
+      // デフォルトのフォーム送信を防ぐ
+      event.preventDefault();
+      
+      // フォームデータを保存
+      formData = {
+        name: document.getElementById('name').value,       // お名前
+        email: document.getElementById('email').value,     // メールアドレス
+        message: document.getElementById('message').value  // お問い合わせ内容
+      };
+      
+      // フォームを非表示にし、注意事項画面を表示
       form.classList.add('hidden');
+      termsSection.classList.remove('hidden');
+    });
+
+    /**
+     * ========================================
+     * ステップ2: 注意事項の処理
+     * ========================================
+     */
+    
+    /**
+     * 同意チェックボックスの変更時の処理
+     * チェックされていない場合は次へボタンを無効化
+     */
+    agreeCheck.addEventListener('change', function() {
+      // チェックボックスの状態に応じてボタンの有効/無効を切り替え
+      termsNext.disabled = !agreeCheck.checked;
+    });
+
+    /**
+     * 注意事項画面の「戻る」ボタンクリック時の処理
+     * フォーム入力画面に戻る
+     */
+    termsBack.addEventListener('click', function() {
+      // 注意事項画面を非表示にし、フォームを表示
+      termsSection.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+
+    /**
+     * 注意事項画面の「次へ」ボタンクリック時の処理
+     * 確認画面へ遷移し、入力内容を表示
+     */
+    termsNext.addEventListener('click', function() {
+      // 確認画面に入力内容を表示
+      document.getElementById('confirmName').textContent = formData.name;
+      document.getElementById('confirmEmail').textContent = formData.email;
+      document.getElementById('confirmMessage').textContent = formData.message;
+      
+      // 注意事項画面を非表示にし、確認画面を表示
+      termsSection.classList.add('hidden');
       confirmation.classList.remove('hidden');
     });
 
-    confirmYes.addEventListener('click', function() {
+    /**
+     * ========================================
+     * ステップ3: 確認画面の処理
+     * ========================================
+     */
+    
+    /**
+     * 確認画面の「戻る」ボタンクリック時の処理
+     * 注意事項画面に戻る
+     */
+    confirmNo.addEventListener('click', function() {
+      // 確認画面を非表示にし、注意事項画面を表示
       confirmation.classList.add('hidden');
-      result.classList.remove('hidden');
+      termsSection.classList.remove('hidden');
     });
 
-    confirmNo.addEventListener('click', function() {
+    /**
+     * 確認画面の「送信」ボタンクリック時の処理
+     * 実際の送信処理を行い、完了画面を表示
+     */
+    confirmYes.addEventListener('click', function() {
+      /**
+       * ここで実際の送信処理を行う
+       * 例：fetch APIを使用してサーバーにデータを送信
+       * 
+       * fetch('/api/contact', {
+       *   method: 'POST',
+       *   headers: { 'Content-Type': 'application/json' },
+       *   body: JSON.stringify(formData)
+       * })
+       * .then(response => response.json())
+       * .then(data => {
+       *   // 送信成功時の処理
+       * })
+       * .catch(error => {
+       *   // エラー時の処理
+       * });
+       */
+      
+      // 現在はデモなので、完了画面を表示
       confirmation.classList.add('hidden');
-      form.classList.remove('hidden');
+      result.classList.remove('hidden');
+      
+      // フォームをリセット（次回使用のため）
+      form.reset();
+      agreeCheck.checked = false;
+      termsNext.disabled = true;
     });
   </script>
 

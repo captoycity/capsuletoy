@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 文字コードをUTF-8に設定 -->
+  <meta charset="UTF-8">
+  
+  <!-- ページタイトル -->
+  <title>カプセルトイの街</title>
+  
+  <!-- レスポンシブデザイン対応のビューポート設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Google Analytics トラッキングコード -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHWLWR6JXS"></script>
+  <script>
+    // Google Analyticsの初期化
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HHWLWR6JXS');
+  </script>
+  
+  <style>
+    /* ページ全体のスタイル設定 */
+    body {
+      font-family: sans-serif; /* フォントファミリー */
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* グラデーション背景 */
+      margin: 0; /* 外側の余白をゼロに */
+      padding: 0; /* 内側の余白をゼロに */
+      display: flex; /* フレックスボックスレイアウト */
+      justify-content: center; /* 水平方向中央揃え */
+      align-items: center; /* 垂直方向中央揃え */
+      min-height: 100vh; /* 最小高さを画面全体に */
+      color: white; /* 文字色を白に */
+    }
+
+    /* ローディングコンテナのスタイル */
+    .loading-container {
+      text-align: center; /* テキストを中央揃え */
+      padding: 40px; /* 内側の余白 */
+    }
+
+    /* メインタイトルのスタイル */
+    h1 {
+      font-size: 2.5em; /* フォントサイズ */
+      margin-bottom: 30px; /* 下の余白 */
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* テキストに影をつける */
+    }
+
+    /* ローディングスピナーのスタイル */
+    .spinner {
+      border: 6px solid rgba(255,255,255,0.3); /* 外側のボーダー（半透明の白） */
+      border-top: 6px solid white; /* 上部のボーダー（白） */
+      border-radius: 50%; /* 円形にする */
+      width: 60px; /* 幅 */
+      height: 60px; /* 高さ */
+      animation: spin 1s linear infinite; /* 回転アニメーション */
+      margin: 0 auto 20px; /* 中央揃えと下の余白 */
+    }
+
+    /* スピナーの回転アニメーション定義 */
+    @keyframes spin {
+      0% { transform: rotate(0deg); } /* 開始時：0度 */
+      100% { transform: rotate(360deg); } /* 終了時：360度 */
+    }
+
+    /* ローディングメッセージのスタイル */
+    .loading-text {
+      font-size: 1.2em; /* フォントサイズ */
+      margin-top: 20px; /* 上の余白 */
+      opacity: 0.9; /* 透明度 */
+    }
+
+    /* スマートフォン向けのスタイル調整 */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8em; /* タイトルのフォントサイズを小さく */
+      }
+      
+      .loading-text {
+        font-size: 1em; /* テキストのフォントサイズを小さく */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ローディング画面のコンテンツ -->
+  <div class="loading-container">
+    <h1>カプセルトイの街</h1>
+    <div class="spinner"></div>
+    <p class="loading-text">読み込み中...</p>
+  </div>
+
+  <script>
+    /**
+     * ページ読み込み完了後に実行される処理
+     * m.htmlへ自動的にリダイレクトする
+     */
+    window.addEventListener('load', function() {
+      // 0.5秒後にm.htmlへ遷移（ローディング画面を少し表示するため）
+      setTimeout(function() {
+        window.location.href = 'm.html';
+      }, 500);
+    });
+
+    /**
+     * 念のため、3秒経過しても遷移しない場合は強制的に遷移
+     * （万が一のJavaScriptエラー対策）
+     */
+    setTimeout(function() {
+      if (window.location.pathname.indexOf('m.html') === -1) {
+        window.location.href = 'm.html';
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>

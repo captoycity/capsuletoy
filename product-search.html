@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 文字コードをUTF-8に設定 -->
+  <meta charset="UTF-8">
+  
+  <!-- レスポンシブデザイン対応のビューポート設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ページタイトル -->
+  <title>商品で探す - カプセルトイの街</title>
+  
+  <!-- Google Analytics トラッキングコード -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHWLWR6JXS"></script>
+  <script>
+    // Google Analyticsの初期化
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HHWLWR6JXS');
+  </script>
+  
+  <style>
+    /* ========================================
+       共通スタイル
+       ======================================== */
+    
+    /* 全要素の余白とボックスサイズをリセット */
+    * {
+      margin: 0;           /* 外側の余白をゼロに */
+      padding: 0;          /* 内側の余白をゼロに */
+      box-sizing: border-box; /* ボーダーとパディングを幅に含める */
+    }
+    
+    /* ページ全体の基本スタイル */
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; /* 日本語フォント */
+      background: #f5f5f5; /* 背景色（薄いグレー） */
+      padding: 1em;        /* 内側の余白 */
+    }
+    
+    /* メインタイトル */
+    h1 {
+      font-size: 1.8em;    /* フォントサイズ */
+      margin-bottom: 1em;  /* 下の余白 */
+      color: #333;         /* 文字色（濃いグレー） */
+    }
+    
+    /* コントロールパネル（検索とソート機能を含むエリア） */
+    .controls {
+      max-width: 1200px;   /* 最大幅 */
+      margin: 0 auto 20px; /* 中央揃えと下の余白 */
+      background: white;   /* 背景色（白） */
+      padding: 15px;       /* 内側の余白 */
+      border-radius: 8px;  /* 角を丸く */
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1); /* 影をつける */
+    }
+    
+    /* 検索ボックスコンテナ */
+    .search-box {
+      display: flex;       /* フレックスボックスレイアウト */
+      gap: 10px;           /* 要素間の間隔 */
+      margin-bottom: 15px; /* 下の余白 */
+    }
+    
+    /* 検索入力フィールド */
+    .search-box input {
+      flex: 1;             /* 残りのスペースを全て使用 */
+      padding: 10px;       /* 内側の余白 */
+      font-size: 1em;      /* フォントサイズ */
+      border: 1px solid #ccc; /* ボーダー */
+      border-radius: 5px;  /* 角を丸く */
+    }
+    
+    /* 検索ボタン */
+    .search-box button {
+      padding: 10px 20px;  /* 内側の余白 */
+      font-size: 1em;      /* フォントサイズ */
+      background: #2ecc71; /* 背景色（緑） */
+      color: white;        /* 文字色（白） */
+      border: none;        /* ボーダーなし */
+      border-radius: 5px;  /* 角を丸く */
+      cursor: pointer;     /* カーソルをポインターに */
+    }
+    
+    /* 検索ボタンにマウスを乗せた時 */
+    .search-box button:hover {
+      background: #27ae60; /* 背景色を少し暗く */
+    }
+    
+    /* ソートコントロールコンテナ */
+    .sort-controls {
+      display: flex;       /* フレックスボックスレイアウト */
+      gap: 10px;           /* 要素間の間隔 */
+      align-items: center; /* 垂直方向中央揃え */
+    }
+    
+    /* ソートコントロールのラベル */
+    .sort-controls label {
+      font-weight: bold;   /* 太字 */
+      color: #555;         /* 文字色（グレー） */
+    }
+    
+    /* ソート選択ドロップダウン */
+    .sort-controls select {
+      padding: 8px 12px;   /* 内側の余白 */
+      font-size: 1em;      /* フォントサイズ */
+      border: 1px solid #ccc; /* ボーダー */
+      border-radius: 5px;  /* 角を丸く */
+      background: white;   /* 背景色（白） */
+      cursor: pointer;     /* カーソルをポインターに */
+    }
+    
+    /* ローディング表示エリア */
+    #loading {
+      text-align: center;  /* テキストを中央揃え */
+      padding: 40px;       /* 内側の余白 */
+      font-size: 1.2em;    /* フォントサイズ */
+      color: #666;         /* 文字色（グレー） */
+    }
+    
+    /* ローディングスピナー */
+    .spinner {
+      border: 4px solid #f3f3f3;        /* 外側のボーダー（薄いグレー） */
+      border-top: 4px solid #3498db;    /* 上部のボーダー（青） */
+      border-radius: 50%;                /* 円形にする */
+      width: 40px;                       /* 幅 */
+      height: 40px;                      /* 高さ */
+      animation: spin 1s linear infinite; /* 回転アニメーション */
+      margin: 20px auto;                 /* 中央揃えと上下の余白 */
+    }
+    
+    /* スピナーの回転アニメーション定義 */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }   /* 開始時：0度 */
+      100% { transform: rotate(360deg); } /* 終了時：360度 */
+    }
+    
+    /* 検索結果件数表示エリア */
+    #resultCount {
+      max-width: 1200px;   /* 最大幅 */
+      margin: 0 auto 15px; /* 中央揃えと下の余白 */
+      font-size: 0.95em;   /* フォントサイズ */
+      color: #666;         /* 文字色（グレー） */
+    }
+    
+    /* 商品ギャラリー（グリッドレイアウト） */
+    .gallery {
+      display: grid;       /* グリッドレイアウト */
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 自動調整カラム */
+      gap: 15px;           /* 要素間の間隔 */
+      max-width: 1200px;   /* 最大幅 */
+      margin: 0 auto;      /* 中央揃え */
+    }
+    
+    /* 商品カード */
+    .card {
+      background: white;   /* 背景色（白） */
+      border-radius: 8px;  /* 角を丸く */
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1); /* 影をつける */
+      overflow: hidden;    /* はみ出た部分を隠す */
+      transition: transform 0.2s, box-shadow 0.2s; /* 変化をアニメーション */
+    }
+    
+    /* 商品カードにマウスを乗せた時 */
+    .card:hover {
+      transform: translateY(-4px); /* 上に移動 */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 影を強調 */
+    }
+    
+    /* 商品カード内のリンク */
+    .card a {
+      text-decoration: none; /* 下線なし */
+      color: inherit;        /* 親要素の色を継承 */
+      display: block;        /* ブロック要素として表示 */
+    }
+    
+    /* 商品画像 */
+    .card img {
+      width: 100%;         /* 幅を100%に */
+      height: 180px;       /* 高さを固定 */
+      object-fit: cover;   /* 画像を切り抜いて表示 */
+      display: block;      /* ブロック要素として表示 */
+    }
+    
+    /* 商品タイトル */
+    .card-title {
+      padding: 10px;       /* 内側の余白 */
+      font-size: 0.9em;    /* フォントサイズ */
+      color: #333;         /* 文字色（濃いグレー） */
+      min-height: 60px;    /* 最小高さ */
+      display: -webkit-box; /* Webkit用のボックス表示 */
+      -webkit-line-clamp: 3; /* 3行まで表示 */
+      -webkit-box-orient: vertical; /* 縦方向に配置 */
+      overflow: hidden;    /* はみ出た部分を隠す */
+    }
+    
+    /* ページネーションコンテナ */
+    .pagination {
+      display: flex;       /* フレックスボックスレイアウト */
+      justify-content: center; /* 水平方向中央揃え */
+      align-items: center; /* 垂直方向中央揃え */
+      gap: 8px;            /* 要素間の間隔 */
+      margin: 30px auto;   /* 中央揃えと上下の余白 */
+      max-width: 1200px;   /* 最大幅 */
+    }
+    
+    /* ページネーションボタン */
+    .pagination button {
+      padding: 8px 12px;   /* 内側の余白 */
+      border: 1px solid #ddd; /* ボーダー */
+      background: white;   /* 背景色（白） */
+      border-radius: 5px;  /* 角を丸く */
+      cursor: pointer;     /* カーソルをポインターに */
+      font-size: 0.95em;   /* フォントサイズ */
+    }
+    
+    /* ページネーションボタンにマウスを乗せた時（無効でない場合） */
+    .pagination button:hover:not(:disabled) {
+      background: #f0f0f0; /* 背景色を少し暗く */
+    }
+    
+    /* 無効化されたページネーションボタン */
+    .pagination button:disabled {
+      opacity: 0.5;        /* 透明度を下げる */
+      cursor: not-allowed; /* カーソルを禁止マークに */
+    }
+    
+    /* アクティブなページ番号ボタン */
+    .pagination button.active {
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      border-color: #3498db; /* ボーダー色（青） */
+    }
+    
+    /* ページ情報表示 */
+    .page-info {
+      font-size: 0.9em;    /* フォントサイズ */
+      color: #666;         /* 文字色（グレー） */
+      margin: 0 10px;      /* 左右の余白 */
+    }
+    
+    /* お問い合わせボタン（固定位置） */
+    #contactBtn {
+      position: fixed;     /* 固定位置 */
+      bottom: 20px;        /* 下から20px */
+      left: 20px;          /* 左から20px */
+      background: #e67e22; /* 背景色（オレンジ） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 16px;  /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px;     /* フォントサイズ */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001;       /* 他の要素より前面に表示 */
+    }
+    
+    /* お問い合わせボタンにマウスを乗せた時 */
+    #contactBtn:hover {
+      background: #d35400; /* 背景色を少し暗く */
+    }
+    
+    /* トップへ戻るボタン（固定位置） */
+    #backBtn {
+      position: fixed;     /* 固定位置 */
+      bottom: 70px;        /* 下から70px */
+      left: 20px;          /* 左から20px */
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 16px;  /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px;     /* フォントサイズ */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001;       /* 他の要素より前面に表示 */
+    }
+    
+    /* トップへ戻るボタンにマウスを乗せた時 */
+    #backBtn:hover {
+      background: #2980b9; /* 背景色を少し暗く */
+    }
+    
+    /* ========================================
+       スマートフォン用スタイル（画面幅768px以下）
+       ======================================== */
+    @media (max-width: 768px) {
+      /* スマートフォン用のタイトルサイズ */
+      h1 {
+        font-size: 1.5em;  /* フォントサイズを小さく */
+      }
+      
+      /* スマートフォン用のギャラリーグリッド */
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* カラム幅を小さく */
+        gap: 10px;         /* 要素間の間隔を小さく */
+      }
+      
+      /* スマートフォン用の商品画像 */
+      .card img {
+        height: 140px;     /* 高さを小さく */
+      }
+      
+      /* スマートフォン用の商品タイトル */
+      .card-title {
+        font-size: 0.85em; /* フォントサイズを小さく */
+        min-height: 50px;  /* 最小高さを小さく */
+      }
+      
+      /* スマートフォン用のページネーション */
+      .pagination {
+        flex-wrap: wrap;   /* 折り返しを許可 */
+        gap: 5px;          /* 要素間の間隔を小さく */
+      }
+      
+      /* スマートフォン用のページネーションボタン */
+      .pagination button {
+        padding: 6px 10px; /* 内側の余白を小さく */
+        font-size: 0.85em; /* フォントサイズを小さく */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- メインタイトル -->
+  <h1>商品で探す</h1>
+
+  <!-- コントロールパネル（検索とソート機能） -->
+  <div class="controls">
+    <!-- 検索ボックス -->
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="商品名で検索...">
+      <button id="searchBtn">検索</button>
+    </div>
+    
+    <!-- ソートコントロール -->
+    <div class="sort-controls">
+      <label for="sortSelect">並び替え:</label>
+      <select id="sortSelect">
+        <option value="default">デフォルト</option>
+        <option value="aiueo">五十音順</option>
+        <option value="newest">新着順</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ローディング表示 -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>データを読み込み中...</p>
+  </div>
+
+  <!-- 検索結果件数表示 -->
+  <div id="resultCount"></div>
+  
+  <!-- 商品ギャラリー -->
+  <div id="gallery" class="gallery"></div>
+  
+  <!-- ページネーション -->
+  <div id="pagination" class="pagination"></div>
+
+  <!-- トップへ戻るボタン -->
+  <a href="m.html" id="backBtn">トップへ</a>
+  
+  <!-- お問い合わせボタン -->
+  <a href="contact.html" id="contactBtn">お問い合わせ</a>
+
+  <script>
+    /**
+     * ========================================
+     * グローバル変数と設定
+     * ========================================
+     */
+    
+    // Googleスプレッドシートの設定
+    const SHEET_ID = "1JG_vDvFlmQgbgQFSmhrktBrnBm-5b6nLQ8s0oTJBNqg"; // スプレッドシートID
+    const SHEET_NAME = "naturetechnicolour"; // シート名
+    
+    // ページネーション設定
+    const ITEMS_PER_PAGE = 50;           // 1ページあたりの表示件数
+    const PAGE_NUMBERS_TO_SHOW = 5;      // 表示するページ番号の数
+
+    // データ管理用の変数
+    let allData = [];           // 全商品データを格納する配列
+    let filteredData = [];      // フィルタリング後のデータを格納する配列
+    let currentPage = 1;        // 現在のページ番号
+    let currentSort = 'default'; // 現在のソート方法
+
+    /**
+     * ========================================
+     * 初期化処理
+     * ========================================
+     */
+    
+    // URLパラメータから検索キーワードを取得
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialKeyword = urlParams.get('keyword') || ''; // keywordパラメータを取得（なければ空文字）
+    
+    // 初期キーワードがあれば検索フィールドに設定
+    if (initialKeyword) {
+      document.getElementById('searchInput').value = initialKeyword;
+    }
+
+    /**
+     * ========================================
+     * データ取得機能
+     * ========================================
+     */
+    
+    /**
+     * Googleスプレッドシートからデータを取得する関数
+     * @returns {Promise<Array>} 商品データの配列
+     */
+    async function fetchSpreadsheetData() {
+      // Google Visualization API のURL を構築
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+      
+      try {
+        // データを取得
+        const response = await fetch(url, { cache: 'no-store' }); // キャッシュを使用しない
+        
+        // HTTPステータスが正常でない場合はエラーをスロー
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        
+        // レスポンステキストを取得
+        const text = await response.text();
+        
+        // JSON部分を抽出（Google Visualization APIのレスポンスはJSONPなので）
+        const jsonText = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+        
+        // JSONをパース
+        const data = JSON.parse(jsonText);
+        
+        // データをパースして商品配列に変換
+        return parseGoogleSheetsData(data);
+      } catch (error) {
+        // エラーが発生した場合
+        console.error('データ取得エラー:', error);
+        document.getElementById('loading').innerHTML = '<p style="color: red;">データの読み込みに失敗しました</p>';
+        return []; // 空配列を返す
+      }
+    }
+
+    /**
+     * Google Sheetsのデータをパースして商品配列に変換する関数
+     * @param {Object} data - Google Visualization APIから取得したデータ
+     * @returns {Array} 商品データの配列
+     */
+    function parseGoogleSheetsData(data) {
+      // データが存在しない、またはrowsがない場合は空配列を返す
+      if (!data || !data.table || !data.table.rows) return [];
+      
+      const rows = data.table.rows; // 行データを取得
+      const products = [];          // 商品データを格納する配列
+      
+      // ヘッダー行をスキップして2行目から処理（i=1から開始）
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        
+        // セルデータが存在しない場合はスキップ
+        if (!row.c) continue;
+        
+        // 各カラムのデータを取得
+        const title = row.c[0]?.v || '';  // タイトル（1列目）
+        const url = row.c[1]?.v || '';    // URL（2列目）
+        const image = row.c[2]?.v || '';  // 画像URL（3列目）
+        
+        // 全てのデータが揃っている場合のみ配列に追加
+        if (title && url && image) {
+          products.push({
+            title: title,   // 商品タイトル
+            url: url,       // 商品URL
+            image: image,   // 画像URL
+            index: i - 1    // 元の順序を保持（ソート用）
+          });
+        }
+      }
+      
+      return products; // 商品配列を返す
+    }
+
+    /**
+     * ========================================
+     * ソート機能
+     * ========================================
+     */
+    
+    /**
+     * データをソートする関数
+     * @param {Array} data - ソート対象のデータ配列
+     * @param {string} sortType - ソートタイプ（'default', 'aiueo', 'newest'）
+     * @returns {Array} ソート済みのデータ配列
+     */
+    function sortData(data, sortType) {
+      const sorted = [...data]; // 元の配列を変更しないようにコピー
+      
+      switch (sortType) {
+        case 'aiueo':
+          // 五十音順でソート（日本語のlocaleCompareを使用）
+          sorted.sort((a, b) => a.title.localeCompare(b.title, 'ja'));
+          break;
+          
+        case 'newest':
+          // 新着順（元の順序の逆順）
+          sorted.sort((a, b) => b.index - a.index);
+          break;
+          
+        default:
+          // デフォルト（元の順序）
+          sorted.sort((a, b) => a.index - b.index);
+      }
+      
+      return sorted; // ソート済み配列を返す
+    }
+
+    /**
+     * ========================================
+     * フィルタリング機能
+     * ========================================
+     */
+    
+    /**
+     * 検索キーワードでデータをフィルタリングする関数
+     */
+    function filterData() {
+      // 検索入力フィールドから値を取得（前後の空白を削除し、小文字に変換）
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      
+      if (query) {
+        // キーワードが入力されている場合、タイトルに含まれる商品のみを抽出
+        filteredData = allData.filter(item =>
+          item.title.toLowerCase().includes(query)
+        );
+      } else {
+        // キーワードが空の場合、全データをコピー
+        filteredData = [...allData];
+      }
+      
+      // ソートを適用
+      filteredData = sortData(filteredData, currentSort);
+      
+      // ページ番号を1にリセット
+      currentPage = 1;
+      
+      // 画面を再描画
+      render();
+    }
+
+    /**
+     * ========================================
+     * 描画機能
+     * ========================================
+     */
+    
+    /**
+     * 商品ギャラリーとページネーションを描画する関数
+     */
+    function render() {
+      const gallery = document.getElementById('gallery');       // ギャラリー要素を取得
+      const resultCount = document.getElementById('resultCount'); // 結果件数表示要素を取得
+      
+      // 検索結果件数を表示
+      resultCount.textContent = `${filteredData.length}件の商品が見つかりました`;
+      
+      // 現在のページに表示するデータの範囲を計算
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE; // 開始インデックス
+      const endIndex = startIndex + ITEMS_PER_PAGE;          // 終了インデックス
+      const pageData = filteredData.slice(startIndex, endIndex); // 現在のページのデータを抽出
+      
+      // データが0件の場合
+      if (pageData.length === 0) {
+        gallery.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">該当する商品が見つかりませんでした</p>';
+      } else {
+        // 商品カードを生成してギャラリーに表示
+        gallery.innerHTML = pageData.map(item => `
+          <div class="card">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" 
+                   onerror="this.style.opacity=0.4;this.alt='画像読み込み失敗'">
+              <div class="card-title">${escapeHtml(item.title)}</div>
+            </a>
+          </div>
+        `).join(''); // 配列を文字列に結合
+      }
+      
+      // ページネーションを描画
+      renderPagination();
+    }
+
+    /**
+     * ページネーションを描画する関数
+     */
+    function renderPagination() {
+      const pagination = document.getElementById('pagination'); // ページネーション要素を取得
+      const totalPages = Math.ceil(filteredData.length / ITEMS_PER_PAGE); // 総ページ数を計算
+      
+      // ページが1ページ以下の場合はページネーションを非表示
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+      
+      // 表示するページ番号を取得
+      const pageNumbers = getPageNumbers(currentPage, totalPages);
+      
+      // ページネーションのHTMLを構築
+      let html = `
+        <button onclick="goToPage(1)" ${currentPage === 1 ? 'disabled' : ''}>最初</button>
+        <button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>前</button>
+      `;
+      
+      // ページ番号ボタンを追加
+      pageNumbers.forEach(pageNum => {
+        html += `<button class="${pageNum === currentPage ? 'active' : ''}" 
+                         onclick="goToPage(${pageNum})">${pageNum}</button>`;
+      });
+      
+      // 次へ・最後へボタンを追加
+      html += `
+        <button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>次</button>
+        <button onclick="goToPage(${totalPages})" ${currentPage === totalPages ? 'disabled' : ''}>最後</button>
+        <span class="page-info">ページ ${currentPage} / ${totalPages}</span>
+      `;
+      
+      // HTMLを設定
+      pagination.innerHTML = html;
+    }
+
+    /**
+     * 表示するページ番号の配列を取得する関数
+     * @param {number} current - 現在のページ番号
+     * @param {number} total - 総ページ数
+     * @returns {Array} 表示するページ番号の配列
+     */
+    function getPageNumbers(current, total) {
+      const pages = [];
+      const halfRange = Math.floor(PAGE_NUMBERS_TO_SHOW / 2); // 現在のページの前後に表示する数
+      
+      // 開始ページと終了ページを計算
+      let startPage = Math.max(1, current - halfRange);
+      let endPage = Math.min(total, startPage + PAGE_NUMBERS_TO_SHOW - 1);
+      
+      // 終了ページが足りない場合は開始ページを調整
+      if (endPage - startPage < PAGE_NUMBERS_TO_SHOW - 1) {
+        startPage = Math.max(1, endPage - PAGE_NUMBERS_TO_SHOW + 1);
+      }
+      
+      // ページ番号を配列に追加
+      for (let i = startPage; i <= endPage; i++) {
+        pages.push(i);
+      }
+      
+      return pages;
+    }
+
+    /**
+     * ========================================
+     * ページ移動機能
+     * ========================================
+     */
+    
+    /**
+     * 指定されたページに移動する関数
+     * @param {number} page - 移動先のページ番号
+     */
+    function goToPage(page) {
+      currentPage = page;  // 現在のページ番号を更新
+      render();            // 画面を再描画
+      window.scrollTo({ top: 0, behavior: 'smooth' }); // ページトップにスムーズスクロール
+    }
+
+    /**
+     * ========================================
+     * ユーティリティ関数
+     * ========================================
+     */
+    
+    /**
+     * HTMLエスケープ関数（XSS対策）
+     * @param {string} str - エスケープする文字列
+     * @returns {string} エスケープ済みの文字列
+     */
+    function escapeHtml(str) {
+      const div = document.createElement('div'); // 一時的なdiv要素を作成
+      div.textContent = str;                     // textContentに設定（自動エスケープ）
+      return div.innerHTML;                      // HTMLとして取得
+    }
+
+    /**
+     * ========================================
+     * イベントリスナー
+     * ========================================
+     */
+    
+    // 検索ボタンクリック時の処理
+    document.getElementById('searchBtn').addEventListener('click', filterData);
+    
+    // 検索入力フィールドでEnterキー押下時の処理
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') filterData(); // Enterキーが押されたら検索実行
+    });
+
+    // ソート選択変更時の処理
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;                    // 選択されたソート方法を保存
+      filteredData = sortData(filteredData, currentSort); // データをソート
+      currentPage = 1;                                 // ページ番号をリセット
+      render();                                        // 画面を再描画
+    });
+
+    /**
+     * ========================================
+     * アプリケーション初期化
+     * ========================================
+     */
+    
+    /**
+     * アプリケーションを初期化する関数
+     */
+    async function init() {
+      // スプレッドシートからデータを取得
+      allData = await fetchSpreadsheetData();
+      
+      // フィルタリング用データに全データをコピー
+      filteredData = [...allData];
+      
+      // ローディング表示を非表示
+      document.getElementById('loading').style.display = 'none';
+      
+      // データが取得できなかった場合
+      if (allData.length === 0) {
+        document.getElementById('resultCount').textContent = 'データが見つかりませんでした';
+        return;
+      }
+      
+      // 初期キーワードがあれば検索を実行
+      if (initialKeyword) {
+        filterData();
+      } else {
+        render(); // 画面を描画
+      }
+    }
+
+    // アプリケーションを起動
+    init();
+  </script>
+
+</body>
+</html>

@@ -1,174 +1,494 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- 文字コードをUTF-8に設定 -->
   <meta charset="UTF-8">
-  <title>商品ギャラリー</title>
+  
+  <!-- ページタイトル -->
+  <title>カプセルトイの街 - トップページ</title>
+  
+  <!-- レスポンシブデザイン対応のビューポート設定 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Google Analytics トラッキングコード -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHWLWR6JXS"></script>
+  <script>
+    // Google Analyticsの初期化
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HHWLWR6JXS');
+  </script>
+  
   <style>
+    /* ========================================
+       共通スタイル（PC・スマートフォン共通）
+       ======================================== */
+    
+    /* ページ全体の基本スタイル */
     body {
-      font-family: sans-serif;
-      background: #f5f5f5;
-      padding: 1em;
-      margin: 0;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; /* 日本語フォント */
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* グラデーション背景 */
+      margin: 0; /* 外側の余白をゼロに */
+      padding: 0; /* 内側の余白をゼロに */
+      min-height: 100vh; /* 最小高さを画面全体に */
+      color: #333; /* 文字色 */
     }
+
+    /* メインコンテナ */
+    .container {
+      max-width: 1200px; /* 最大幅 */
+      margin: 0 auto; /* 中央揃え */
+      padding: 20px; /* 内側の余白 */
+    }
+
+    /* ヘッダー部分 */
+    header {
+      text-align: center; /* テキストを中央揃え */
+      padding: 40px 20px; /* 内側の余白 */
+      background: rgba(255, 255, 255, 0.95); /* 半透明の白背景 */
+      border-radius: 15px; /* 角を丸く */
+      margin-bottom: 30px; /* 下の余白 */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* 影をつける */
+    }
+
+    /* メインタイトル */
     h1 {
-      font-size: 1.5em;
-      margin-bottom: 1em;
-    }
-    .item {
-      background: white;
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-    .image-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-    .image-row img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    #modal {
-      position: fixed;
-      display: none;
-      top: 0; left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0,0,0,0.7);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-    }
-    #modal img {
-      max-width: 90vw;
-      max-height: 90vh;
-      border-radius: 10px;
-    }
-    .filters a {
-      text-decoration: none;
-      display: block;
-      background: #3498db;
-      color: white;
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-  </style>
-      <!-- 📨 お問い合わせボタン -->
-  <a href="contact.html" id="contactBtn">お問い合わせ</a>
-
-  <style>
-    #contactBtn {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #e67e22;
-      color: white;
-      padding: 12px 16px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      z-index: 1001;
+      font-size: 2.5em; /* フォントサイズ */
+      margin: 0 0 15px 0; /* 余白 */
+      color: #764ba2; /* 文字色（紫） */
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* テキストに影 */
     }
 
-    #contactBtn:hover {
-      background: #d35400;
-    }
-  </style>
-
-</head>
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>商品ギャラリー</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #f5f5f5;
-      padding: 1em;
-      margin: 0;
+    /* サブタイトル */
+    .subtitle {
+      font-size: 1.1em; /* フォントサイズ */
+      color: #666; /* 文字色（グレー） */
+      margin-bottom: 30px; /* 下の余白 */
     }
 
-    h1 {
-      font-size: 1.5em;
-      margin-bottom: 1em;
-    }
-
-    .filters a {
-      text-decoration: none;
-      display: block;
-      background: #3498db;
-      color: white;
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
+    /* 検索フォームコンテナ */
     .search-container {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
+      display: flex; /* フレックスボックスレイアウト */
+      gap: 10px; /* 要素間の間隔 */
+      margin-bottom: 30px; /* 下の余白 */
+      max-width: 600px; /* 最大幅 */
+      margin-left: auto; /* 左マージン自動（中央揃え用） */
+      margin-right: auto; /* 右マージン自動（中央揃え用） */
     }
 
+    /* 検索入力フィールド */
     .search-container input {
-      flex: 1;
-      padding: 10px;
-      font-size: 1em;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+      flex: 1; /* 残りのスペースを全て使用 */
+      padding: 15px; /* 内側の余白 */
+      font-size: 1em; /* フォントサイズ */
+      border: 2px solid #ddd; /* ボーダー */
+      border-radius: 8px; /* 角を丸く */
+      outline: none; /* アウトラインを非表示 */
+      transition: border-color 0.3s; /* ボーダー色の変化をアニメーション */
     }
 
+    /* 検索入力フィールドにフォーカスした時 */
+    .search-container input:focus {
+      border-color: #667eea; /* ボーダー色を変更 */
+    }
+
+    /* 検索ボタン */
     .search-container button {
-      padding: 10px 20px;
-      font-size: 1em;
-      background: #2ecc71;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
+      padding: 15px 30px; /* 内側の余白 */
+      font-size: 1em; /* フォントサイズ */
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* グラデーション背景 */
+      color: white; /* 文字色 */
+      border: none; /* ボーダーなし */
+      border-radius: 8px; /* 角を丸く */
+      cursor: pointer; /* カーソルをポインターに */
+      transition: transform 0.2s, box-shadow 0.2s; /* 変化をアニメーション */
+      font-weight: bold; /* 太字 */
     }
 
+    /* 検索ボタンにマウスを乗せた時 */
     .search-container button:hover {
-      background: #27ae60;
+      transform: translateY(-2px); /* 少し上に移動 */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* 影を強調 */
+    }
+
+    /* ナビゲーションメニューコンテナ */
+    .nav-menu {
+      display: grid; /* グリッドレイアウト */
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 自動調整カラム */
+      gap: 20px; /* 要素間の間隔 */
+      margin-top: 20px; /* 上の余白 */
+    }
+
+    /* ナビゲーションリンク */
+    .nav-link {
+      display: block; /* ブロック要素として表示 */
+      padding: 25px; /* 内側の余白 */
+      background: white; /* 背景色 */
+      border-radius: 12px; /* 角を丸く */
+      text-decoration: none; /* 下線なし */
+      color: #333; /* 文字色 */
+      text-align: center; /* テキストを中央揃え */
+      transition: transform 0.3s, box-shadow 0.3s; /* 変化をアニメーション */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 影をつける */
+    }
+
+    /* ナビゲーションリンクにマウスを乗せた時 */
+    .nav-link:hover {
+      transform: translateY(-5px); /* 上に移動 */
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* 影を強調 */
+    }
+
+    /* ナビゲーションリンクのアイコン */
+    .nav-link-icon {
+      font-size: 3em; /* フォントサイズ */
+      margin-bottom: 15px; /* 下の余白 */
+    }
+
+    /* ナビゲーションリンクのタイトル */
+    .nav-link-title {
+      font-size: 1.3em; /* フォントサイズ */
+      font-weight: bold; /* 太字 */
+      margin-bottom: 10px; /* 下の余白 */
+      color: #764ba2; /* 文字色 */
+    }
+
+    /* ナビゲーションリンクの説明文 */
+    .nav-link-desc {
+      font-size: 0.9em; /* フォントサイズ */
+      color: #666; /* 文字色 */
+    }
+
+    /* お問い合わせボタン（固定位置） */
+    #contactBtn {
+      position: fixed; /* 固定位置 */
+      bottom: 20px; /* 下から20px */
+      left: 20px; /* 左から20px */
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); /* グラデーション背景 */
+      color: white; /* 文字色 */
+      padding: 15px 20px; /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px; /* フォントサイズ */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001; /* 他の要素より前面に表示 */
+      transition: transform 0.2s; /* 変化をアニメーション */
+      font-weight: bold; /* 太字 */
+    }
+
+    /* お問い合わせボタンにマウスを乗せた時 */
+    #contactBtn:hover {
+      transform: scale(1.05); /* 少し拡大 */
+    }
+
+    /* デバイス判別結果表示エリア（デバッグ用） */
+    .device-info {
+      background: rgba(255,255,255,0.9); /* 半透明の白背景 */
+      padding: 15px; /* 内側の余白 */
+      border-radius: 8px; /* 角を丸く */
+      margin-top: 20px; /* 上の余白 */
+      text-align: center; /* テキストを中央揃え */
+      font-size: 0.9em; /* フォントサイズ */
+      color: #666; /* 文字色 */
+    }
+
+    /* ========================================
+       PC用スタイル（画面幅769px以上）
+       ======================================== */
+    @media (min-width: 769px) {
+      /* PC用のコンテナ調整 */
+      .container {
+        padding: 40px; /* 内側の余白を増やす */
+      }
+
+      /* PC用のヘッダー調整 */
+      header {
+        padding: 60px 40px; /* 内側の余白を増やす */
+      }
+
+      /* PC用のタイトルサイズ */
+      h1 {
+        font-size: 3em; /* フォントサイズを大きく */
+      }
+
+      /* PC用のナビゲーションメニュー */
+      .nav-menu {
+        grid-template-columns: repeat(3, 1fr); /* 3カラム固定 */
+        gap: 30px; /* 要素間の間隔を広く */
+      }
+
+      /* PC用のナビゲーションリンク */
+      .nav-link {
+        padding: 40px; /* 内側の余白を増やす */
+      }
+
+      /* PC用のナビゲーションアイコン */
+      .nav-link-icon {
+        font-size: 4em; /* アイコンサイズを大きく */
+      }
+    }
+
+    /* ========================================
+       スマートフォン用スタイル（画面幅768px以下）
+       ======================================== */
+    @media (max-width: 768px) {
+      /* スマートフォン用のコンテナ調整 */
+      .container {
+        padding: 15px; /* 内側の余白を小さく */
+      }
+
+      /* スマートフォン用のヘッダー調整 */
+      header {
+        padding: 30px 15px; /* 内側の余白を小さく */
+        margin-bottom: 20px; /* 下の余白を小さく */
+      }
+
+      /* スマートフォン用のタイトルサイズ */
+      h1 {
+        font-size: 1.8em; /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用のサブタイトル */
+      .subtitle {
+        font-size: 0.95em; /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用の検索フォーム */
+      .search-container {
+        flex-direction: column; /* 縦並びに変更 */
+        gap: 10px; /* 要素間の間隔 */
+      }
+
+      /* スマートフォン用の検索入力フィールド */
+      .search-container input {
+        padding: 12px; /* 内側の余白を調整 */
+      }
+
+      /* スマートフォン用の検索ボタン */
+      .search-container button {
+        padding: 12px; /* 内側の余白を調整 */
+        width: 100%; /* 幅を100%に */
+      }
+
+      /* スマートフォン用のナビゲーションメニュー */
+      .nav-menu {
+        grid-template-columns: 1fr; /* 1カラムに */
+        gap: 15px; /* 要素間の間隔を小さく */
+      }
+
+      /* スマートフォン用のナビゲーションリンク */
+      .nav-link {
+        padding: 20px; /* 内側の余白を調整 */
+      }
+
+      /* スマートフォン用のナビゲーションアイコン */
+      .nav-link-icon {
+        font-size: 2.5em; /* アイコンサイズを小さく */
+      }
+
+      /* スマートフォン用のナビゲーションタイトル */
+      .nav-link-title {
+        font-size: 1.2em; /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用のお問い合わせボタン */
+      #contactBtn {
+        bottom: 15px; /* 下からの位置を調整 */
+        left: 15px; /* 左からの位置を調整 */
+        padding: 12px 16px; /* 内側の余白を小さく */
+        font-size: 13px; /* フォントサイズを小さく */
+      }
     }
   </style>
 </head>
 <body>
 
-  <h1>カプセルトイの街</h1>
+  <!-- メインコンテナ -->
+  <div class="container">
+    
+    <!-- ヘッダー部分 -->
+    <header>
+      <h1>🎪 カプセルトイの街 🎪</h1>
+      <p class="subtitle">あなたの欲しいカプセルトイがきっと見つかる！</p>
 
-  <!-- 🔍 検索フォーム -->
-  <div class="search-container">
-    <input id="homeSearchInput" type="text" placeholder="商品検索 例:犬">
-    <button id="homeSearchBtn">検索</button>
+      <!-- 検索フォーム -->
+      <div class="search-container">
+        <input id="homeSearchInput" type="text" placeholder="商品名で検索（例：犬、猫、恐竜）">
+        <button id="homeSearchBtn">🔍 検索</button>
+      </div>
+    </header>
+
+    <!-- ナビゲーションメニュー -->
+    <div class="nav-menu">
+      
+      <!-- 企業で探すリンク -->
+      <a href="company-search.html" class="nav-link">
+        <div class="nav-link-icon">🏢</div>
+        <div class="nav-link-title">企業で探す</div>
+        <div class="nav-link-desc">お気に入りのメーカーから商品を探せます</div>
+      </a>
+
+      <!-- 商品で探すリンク -->
+      <a href="product-search.html" class="nav-link">
+        <div class="nav-link-icon">🎁</div>
+        <div class="nav-link-title">商品で探す</div>
+        <div class="nav-link-desc">全商品から自由に検索できます</div>
+      </a>
+
+      <!-- お問い合わせリンク -->
+      <a href="contact.html" class="nav-link">
+        <div class="nav-link-icon">✉️</div>
+        <div class="nav-link-title">お問い合わせ</div>
+        <div class="nav-link-desc">ご質問・ご要望はこちらから</div>
+      </a>
+    </div>
+
+    <!-- デバイス判別結果表示（デバッグ用） -->
+    <div class="device-info">
+      <span id="deviceType">デバイス判別中...</span>
+    </div>
+
   </div>
 
-  <!-- 既存のリンク -->
-  <div class="filters">
-    <a href="company-search.html"><strong>企業で探す</strong></a>
-    <a href="product-search.html"><strong>商品で探す</strong></a>
-  </div>
+  <!-- お問い合わせボタン（固定位置） -->
+  <a href="contact.html" id="contactBtn">📧 お問い合わせ</a>
 
   <script>
-    document.getElementById('homeSearchBtn').addEventListener('click', function () {
-      const keyword = document.getElementById('homeSearchInput').value.trim();
+    /**
+     * ========================================
+     * デバイス判別機能
+     * ========================================
+     * ユーザーのデバイスがPCかスマートフォンかを判別する
+     */
+    
+    /**
+     * デバイスタイプを判別する関数
+     * @returns {string} 'mobile' または 'pc'
+     */
+    function detectDevice() {
+      // User Agentを取得（ブラウザの情報）
+      const userAgent = navigator.userAgent.toLowerCase();
+      
+      // 画面幅を取得
+      const screenWidth = window.innerWidth;
+      
+      // モバイルデバイスのキーワードリスト
+      const mobileKeywords = [
+        'iphone',      // iPhone
+        'ipad',        // iPad
+        'ipod',        // iPod
+        'android',     // Android端末
+        'mobile',      // モバイル全般
+        'blackberry',  // BlackBerry
+        'windows phone' // Windows Phone
+      ];
+      
+      // User Agentにモバイルキーワードが含まれているかチェック
+      const isMobileUA = mobileKeywords.some(keyword => userAgent.includes(keyword));
+      
+      // 画面幅が768px以下かチェック
+      const isMobileWidth = screenWidth <= 768;
+      
+      // User AgentまたはUser Agentまたは画面幅のいずれかでモバイルと判定されたら'mobile'を返す
+      if (isMobileUA || isMobileWidth) {
+        return 'mobile';
+      } else {
+        return 'pc';
+      }
+    }
 
-      // 検索ワード付きで遷移する（クエリパラメータとして渡す）
+    /**
+     * ========================================
+     * 検索機能
+     * ========================================
+     * 検索ボタンクリック時の処理
+     */
+    
+    // 検索ボタンの要素を取得
+    const searchBtn = document.getElementById('homeSearchBtn');
+    // 検索入力フィールドの要素を取得
+    const searchInput = document.getElementById('homeSearchInput');
+
+    /**
+     * 検索を実行する関数
+     */
+    function performSearch() {
+      // 入力された検索キーワードを取得（前後の空白を削除）
+      const keyword = searchInput.value.trim();
+
+      // キーワードが入力されている場合
       if (keyword) {
+        // 検索キーワードをURLパラメータとして付与してproduct-search.htmlへ遷移
         window.location.href = `product-search.html?keyword=${encodeURIComponent(keyword)}`;
       } else {
+        // キーワードが空の場合はパラメータなしでproduct-search.htmlへ遷移
         window.location.href = 'product-search.html';
+      }
+    }
+
+    // 検索ボタンがクリックされた時の処理
+    searchBtn.addEventListener('click', performSearch);
+
+    // 検索入力フィールドでEnterキーが押された時の処理
+    searchInput.addEventListener('keypress', function(e) {
+      // 押されたキーがEnterキーの場合
+      if (e.key === 'Enter') {
+        performSearch(); // 検索を実行
+      }
+    });
+
+    /**
+     * ========================================
+     * デバイス情報の表示
+     * ========================================
+     * ページ読み込み時にデバイスタイプを判別して表示
+     */
+    
+    // ページ読み込み完了後に実行
+    window.addEventListener('load', function() {
+      // デバイスタイプを判別
+      const deviceType = detectDevice();
+      
+      // デバイス情報表示エリアの要素を取得
+      const deviceInfoElement = document.getElementById('deviceType');
+      
+      // 判別結果に応じてメッセージを表示
+      if (deviceType === 'mobile') {
+        deviceInfoElement.textContent = '📱 スマートフォン用デザインで表示中';
+        deviceInfoElement.style.color = '#667eea';
+      } else {
+        deviceInfoElement.textContent = '💻 PC用デザインで表示中';
+        deviceInfoElement.style.color = '#764ba2';
+      }
+      
+      // コンソールにもデバイス情報を出力（開発者向け）
+      console.log('デバイスタイプ:', deviceType);
+      console.log('画面幅:', window.innerWidth + 'px');
+      console.log('User Agent:', navigator.userAgent);
+    });
+
+    /**
+     * ========================================
+     * 画面リサイズ時の処理
+     * ========================================
+     * ウィンドウサイズが変更された時にデバイス判別を再実行
+     */
+    
+    // ウィンドウサイズ変更時に実行
+    window.addEventListener('resize', function() {
+      // デバイスタイプを再判別
+      const deviceType = detectDevice();
+      
+      // デバイス情報表示エリアの要素を取得
+      const deviceInfoElement = document.getElementById('deviceType');
+      
+      // 判別結果に応じてメッセージを更新
+      if (deviceType === 'mobile') {
+        deviceInfoElement.textContent = '📱 スマートフォン用デザインで表示中';
+        deviceInfoElement.style.color = '#667eea';
+      } else {
+        deviceInfoElement.textContent = '💻 PC用デザインで表示中';
+        deviceInfoElement.style.color = '#764ba2';
       }
     });
   </script>

@@ -1,170 +1,335 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- 文字コードをUTF-8に設定 -->
   <meta charset="UTF-8">
-  <title>企業で探す</title>
+  
+  <!-- ページタイトル -->
+  <title>企業で探す - カプセルトイの街</title>
+  
+  <!-- レスポンシブデザイン対応のビューポート設定 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Google Analytics トラッキングコード -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHWLWR6JXS"></script>
+  <script>
+    // Google Analyticsの初期化
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HHWLWR6JXS');
+  </script>
+  
   <style>
+    /* ========================================
+       スタイル定義
+       ======================================== */
+    
+    /* ページ全体の基本スタイル */
     body {
-      font-family: sans-serif;
-      background: #f5f5f5;
-      margin: 0;
-      padding: 1em;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; /* 日本語フォント */
+      background: #f5f5f5; /* 背景色（薄いグレー） */
+      margin: 0;           /* 外側の余白をゼロに */
+      padding: 1em;        /* 内側の余白 */
     }
 
+    /* メインタイトル */
     h1 {
-      font-size: 1.5em;
-      margin-bottom: 1em;
+      font-size: 1.8em;    /* フォントサイズ */
+      margin-bottom: 1em;  /* 下の余白 */
+      color: #333;         /* 文字色（濃いグレー） */
     }
 
+    /* 検索入力フィールド */
     input[type="text"] {
-      width: 98%;
-      padding: 10px;
-      font-size: 1em;
-      margin-bottom: 1em;
-      border-radius: 5px;
-      border: 1px solid #ccc;
+      width: 98%;          /* 幅 */
+      max-width: 600px;    /* 最大幅 */
+      padding: 10px;       /* 内側の余白 */
+      font-size: 1em;      /* フォントサイズ */
+      margin-bottom: 1em;  /* 下の余白 */
+      border-radius: 5px;  /* 角を丸く */
+      border: 1px solid #ccc; /* ボーダー */
     }
 
+    /* 企業カードのグリッドレイアウト */
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
+      display: grid;       /* グリッドレイアウト */
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 自動調整カラム */
+      gap: 15px;           /* 要素間の間隔 */
+      max-width: 1200px;   /* 最大幅 */
+      margin: 0 auto;      /* 中央揃え */
     }
 
+    /* 企業カード */
     .card {
-      background: white;
-      padding: 10px;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      background: white;   /* 背景色（白） */
+      padding: 15px;       /* 内側の余白 */
+      border-radius: 8px;  /* 角を丸く */
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1); /* 影をつける */
+      display: flex;       /* フレックスボックスレイアウト */
+      flex-direction: column; /* 縦方向に配置 */
+      align-items: center; /* 中央揃え */
+      text-align: center;  /* テキストを中央揃え */
+      transition: transform 0.2s, box-shadow 0.2s; /* 変化をアニメーション */
+      cursor: pointer;     /* カーソルをポインターに */
     }
 
+    /* 企業カードにマウスを乗せた時 */
+    .card:hover {
+      transform: translateY(-4px); /* 上に移動 */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 影を強調 */
+    }
+
+    /* 企業ロゴ画像 */
     .card img {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin-bottom: 10px;
+      width: 120px;        /* 幅 */
+      height: 120px;       /* 高さ */
+      object-fit: contain; /* 画像を収める（アスペクト比維持） */
+      margin-bottom: 15px; /* 下の余白 */
     }
 
+    /* 企業名 */
     .card h3 {
-      margin: 0 0 0.5em;
-      font-size: 1.1em;
+      margin: 0 0 0.5em;   /* 余白 */
+      font-size: 1.1em;    /* フォントサイズ */
+      color: #333;         /* 文字色（濃いグレー） */
     }
 
-    .card p {
-      margin: 0.3em 0;
-      font-size: 0.9em;
-    }
-
+    /* もっと見るボタン */
     #loadMore {
-      margin: 2em auto 0;
-      display: block;
-      padding: 10px 20px;
-      background: #3498db;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 1em;
+      margin: 2em auto 0;  /* 中央揃えと上の余白 */
+      display: block;      /* ブロック要素として表示 */
+      padding: 12px 24px;  /* 内側の余白 */
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      border: none;        /* ボーダーなし */
+      border-radius: 5px;  /* 角を丸く */
+      cursor: pointer;     /* カーソルをポインターに */
+      font-size: 1em;      /* フォントサイズ */
     }
-  </style>
-    <!-- 📨 お問い合わせボタン -->
-  <a href="contact.html" id="contactBtn">お問い合わせ</a>
 
-  <style>
+    /* もっと見るボタンにマウスを乗せた時 */
+    #loadMore:hover {
+      background: #2980b9; /* 背景色を少し暗く */
+    }
+
+    /* お問い合わせボタン（固定位置） */
     #contactBtn {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #e67e22;
-      color: white;
-      padding: 12px 16px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      z-index: 1001;
+      position: fixed;     /* 固定位置 */
+      bottom: 20px;        /* 下から20px */
+      left: 20px;          /* 左から20px */
+      background: #e67e22; /* 背景色（オレンジ） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 16px;  /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px;     /* フォントサイズ */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001;       /* 他の要素より前面に表示 */
     }
 
+    /* お問い合わせボタンにマウスを乗せた時 */
     #contactBtn:hover {
-      background: #d35400;
+      background: #d35400; /* 背景色を少し暗く */
+    }
+
+    /* トップへ戻るボタン（固定位置） */
+    #backBtn {
+      position: fixed;     /* 固定位置 */
+      bottom: 70px;        /* 下から70px */
+      left: 20px;          /* 左から20px */
+      background: #3498db; /* 背景色（青） */
+      color: white;        /* 文字色（白） */
+      padding: 12px 16px;  /* 内側の余白 */
+      border-radius: 30px; /* 角を丸く（円形に近い） */
+      text-decoration: none; /* 下線なし */
+      font-size: 14px;     /* フォントサイズ */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); /* 影をつける */
+      z-index: 1001;       /* 他の要素より前面に表示 */
+    }
+
+    /* トップへ戻るボタンにマウスを乗せた時 */
+    #backBtn:hover {
+      background: #2980b9; /* 背景色を少し暗く */
+    }
+
+    /* データなしメッセージ */
+    .no-data {
+      text-align: center;  /* テキストを中央揃え */
+      padding: 40px;       /* 内側の余白 */
+      color: #666;         /* 文字色（グレー） */
+    }
+
+    /* ========================================
+       スマートフォン用スタイル（画面幅768px以下）
+       ======================================== */
+    @media (max-width: 768px) {
+      /* スマートフォン用のタイトルサイズ */
+      h1 {
+        font-size: 1.5em;  /* フォントサイズを小さく */
+      }
+
+      /* スマートフォン用のグリッドレイアウト */
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* カラム幅を小さく */
+        gap: 10px;         /* 要素間の間隔を小さく */
+      }
+
+      /* スマートフォン用の企業ロゴ */
+      .card img {
+        width: 100px;      /* 幅を小さく */
+        height: 100px;     /* 高さを小さく */
+      }
+
+      /* スマートフォン用の企業名 */
+      .card h3 {
+        font-size: 1em;    /* フォントサイズを小さく */
+      }
     }
   </style>
-
 </head>
 <body>
 
-  <h1>企業一覧</h1>
+  <!-- メインタイトル -->
+  <h1>企業で探す</h1>
+  
+  <!-- 検索入力フィールド -->
   <input type="text" id="searchBox" placeholder="企業名で検索...">
+  
+  <!-- 企業カードを表示するグリッド -->
   <div class="grid" id="companyGrid"></div>
-  <button id="loadMore">もっと見る</button>
+  
+  <!-- もっと見るボタン（初期状態は非表示） -->
+  <button id="loadMore" style="display: none;">もっと見る</button>
+
+  <!-- トップへ戻るボタン -->
+  <a href="m.html" id="backBtn">トップへ</a>
+  
+  <!-- お問い合わせボタン -->
+  <a href="contact.html" id="contactBtn">お問い合わせ</a>
 
   <script>
-    const grid = document.getElementById('companyGrid');
-    const searchBox = document.getElementById('searchBox');
-    const loadMoreBtn = document.getElementById('loadMore');
+    /**
+     * ========================================
+     * グローバル変数と要素の取得
+     * ========================================
+     */
+    
+    // DOM要素を取得
+    const grid = document.getElementById('companyGrid');       // 企業カードを表示するグリッド要素
+    const searchBox = document.getElementById('searchBox');   // 検索入力フィールド要素
+    const loadMoreBtn = document.getElementById('loadMore');  // もっと見るボタン要素
 
-    let allCompanies = [];
-    let filteredCompanies = [];
-    let currentIndex = 0;
-    const pageSize = 20;
+    // データ管理用の変数
+    let allCompanies = [];      // 全企業データを格納する配列
+    let filteredCompanies = []; // フィルタリング後のデータを格納する配列
+    let currentIndex = 0;       // 現在表示している企業の終了インデックス
+    const pageSize = 20;        // 1回に表示する企業数
 
+    /**
+     * ========================================
+     * データ取得処理
+     * ========================================
+     * companies.jsonファイルから企業データを読み込む
+     */
+    fetch('./companies.json')
+      .then(res => res.json())  // レスポンスをJSON形式にパース
+      .then(data => {
+        // 取得したデータを変数に格納
+        allCompanies = data.company;           // 全企業データ
+        filteredCompanies = allCompanies;      // フィルタリング用データ（初期は全データ）
+        renderNextPage();                      // 最初のページを描画
+      })
+      .catch(error => {
+        // エラーが発生した場合の処理
+        grid.innerHTML = '<p class="no-data">データの読み込みに失敗しました。</p>';
+        console.error(error); // コンソールにエラーを出力
+      });
 
-// 初期読み込み
-fetch('./kapumati3.json')
-  .then(res => res.json())
-  .then(data => {
-    allCompanies = data.company; // ← 修正ポイント
-    filteredCompanies = allCompanies;
-    renderNextPage();
-  })
-  .catch(error => {
-    grid.innerHTML = '<p>データの読み込みに失敗しました。</p>';
-    console.error(error);
-  });
-
-
-    // 表示する企業を描画
+    /**
+     * ========================================
+     * 描画機能
+     * ========================================
+     */
+    
+    /**
+     * 次のページの企業を描画する関数
+     * pageSize分の企業カードを追加で表示する
+     */
     function renderNextPage() {
+      // 次に表示する企業データを取得
       const nextItems = filteredCompanies.slice(currentIndex, currentIndex + pageSize);
+      
+      // データが0件で、かつ最初のページの場合
+      if (nextItems.length === 0 && currentIndex === 0) {
+        grid.innerHTML = '<p class="no-data">該当する企業が見つかりませんでした。</p>';
+        loadMoreBtn.style.display = 'none'; // もっと見るボタンを非表示
+        return;
+      }
+
+      // 各企業のカードを生成してグリッドに追加
       nextItems.forEach(company => {
+        // カード要素を作成
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'card'; // CSSクラスを設定
+        
+        // カードクリック時に企業のウェブサイトを新しいタブで開く
+        card.onclick = () => window.open(company.url, '_blank');
+        
+        // カードの内容（HTML）を設定
         card.innerHTML = `
-          <img src="${company.image}" alt="${company.name}">
+          <img src="${company.image}" alt="${company.name}" 
+               onerror="this.style.opacity=0.4;this.alt='画像読み込み失敗'">
           <h3>${company.name}</h3>
-          <p>${company.description}</p>
         `;
+        
+        // グリッドにカードを追加
         grid.appendChild(card);
       });
 
+      // 現在のインデックスを更新（次回表示用）
       currentIndex += pageSize;
 
+      // 全てのデータを表示し終えた場合
       if (currentIndex >= filteredCompanies.length) {
-        loadMoreBtn.style.display = 'none';
+        loadMoreBtn.style.display = 'none'; // もっと見るボタンを非表示
       } else {
-        loadMoreBtn.style.display = 'block';
+        loadMoreBtn.style.display = 'block'; // もっと見るボタンを表示
       }
     }
 
-    // 「もっと見る」ボタン
+    /**
+     * ========================================
+     * イベントリスナー
+     * ========================================
+     */
+    
+    /**
+     * もっと見るボタンクリック時の処理
+     * 次のページを描画する
+     */
     loadMoreBtn.addEventListener('click', renderNextPage);
 
-    // 検索機能
+    /**
+     * 検索入力フィールドの入力変更時の処理
+     * リアルタイムで企業を検索してフィルタリングする
+     */
     searchBox.addEventListener('input', () => {
+      // 入力されたキーワードを取得（前後の空白を削除し、小文字に変換）
       const keyword = searchBox.value.trim().toLowerCase();
+      
+      // インデックスをリセット
       currentIndex = 0;
+      
+      // グリッドをクリア
       grid.innerHTML = '';
 
+      // キーワードで企業をフィルタリング
       filteredCompanies = allCompanies.filter(company =>
-        company.name.toLowerCase().includes(keyword)
+        company.name.toLowerCase().includes(keyword) // 企業名にキーワードが含まれているかチェック
       );
 
+      // フィルタリング結果を描画
       renderNextPage();
     });
   </script>
