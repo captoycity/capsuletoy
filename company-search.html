@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>企業で探す</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 1em;
+    }
+
+    h1 {
+      font-size: 1.5em;
+      margin-bottom: 1em;
+    }
+
+    input[type="text"] {
+      width: 98%;
+      padding: 10px;
+      font-size: 1em;
+      margin-bottom: 1em;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5em;
+      font-size: 1.1em;
+    }
+
+    .card p {
+      margin: 0.3em 0;
+      font-size: 0.9em;
+    }
+
+    #loadMore {
+      margin: 2em auto 0;
+      display: block;
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+  </style>
+    <!-- 📨 お問い合わせボタン -->
+  <a href="contact.html" id="contactBtn">お問い合わせ</a>
+
+  <style>
+    #contactBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #e67e22;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    #contactBtn:hover {
+      background: #d35400;
+    }
+  </style>
+
+</head>
+<body>
+
+  <h1>企業一覧</h1>
+  <input type="text" id="searchBox" placeholder="企業名で検索...">
+  <div class="grid" id="companyGrid"></div>
+  <button id="loadMore">もっと見る</button>
+
+  <script>
+    const grid = document.getElementById('companyGrid');
+    const searchBox = document.getElementById('searchBox');
+    const loadMoreBtn = document.getElementById('loadMore');
+
+    let allCompanies = [];
+    let filteredCompanies = [];
+    let currentIndex = 0;
+    const pageSize = 20;
+
+
+// 初期読み込み
+fetch('./kapumati3.json')
+  .then(res => res.json())
+  .then(data => {
+    allCompanies = data.company; // ← 修正ポイント
+    filteredCompanies = allCompanies;
+    renderNextPage();
+  })
+  .catch(error => {
+    grid.innerHTML = '<p>データの読み込みに失敗しました。</p>';
+    console.error(error);
+  });
+
+
+    // 表示する企業を描画
+    function renderNextPage() {
+      const nextItems = filteredCompanies.slice(currentIndex, currentIndex + pageSize);
+      nextItems.forEach(company => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${company.image}" alt="${company.name}">
+          <h3>${company.name}</h3>
+          <p>${company.description}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      currentIndex += pageSize;
+
+      if (currentIndex >= filteredCompanies.length) {
+        loadMoreBtn.style.display = 'none';
+      } else {
+        loadMoreBtn.style.display = 'block';
+      }
+    }
+
+    // 「もっと見る」ボタン
+    loadMoreBtn.addEventListener('click', renderNextPage);
+
+    // 検索機能
+    searchBox.addEventListener('input', () => {
+      const keyword = searchBox.value.trim().toLowerCase();
+      currentIndex = 0;
+      grid.innerHTML = '';
+
+      filteredCompanies = allCompanies.filter(company =>
+        company.name.toLowerCase().includes(keyword)
+      );
+
+      renderNextPage();
+    });
+  </script>
+</body>
+</html>
